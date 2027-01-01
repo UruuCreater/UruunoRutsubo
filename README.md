@@ -3,7 +3,7 @@
 Uruu（`@uruucreater`）が制作・公開している自作ブラウザゲームのまとめサイトです。  
 レトロゲームのゲームセレクト画面をイメージした UI で、PC・スマートフォンのブラウザから各タイトルをすぐにプレイできます。
 
-> **公開URL**: https://uruucreater.github.io/uruu-no-rutsubo/
+> **公開URL**: https://uruucreater.github.io/UruunoRutsubo/
 
 ---
 
