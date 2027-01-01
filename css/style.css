@@ -211,6 +211,21 @@ body.crt-on .crt-overlay {
   color: var(--text-muted);
 }
 
+.sys-btn[hidden] {
+  display: none;
+}
+
+.sys-btn--install {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  background: rgba(247, 201, 72, 0.14);
+}
+
+.sys-btn--install:hover {
+  border-color: #fff5cc;
+  background: rgba(247, 201, 72, 0.24);
+}
+
 /* ==========================================================================
    Hero / Title Section
    ========================================================================== */

@@ -715,6 +715,47 @@
   }
 
   /* --------------------------------------------------------------------------
+     PWA (Service Worker & Install Prompt)
+     -------------------------------------------------------------------------- */
+  function initPwa() {
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const installBtn = document.getElementById('install-pwa');
+    if (!installBtn) return;
+
+    let deferredPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.hidden = false;
+    });
+
+    installBtn.addEventListener('click', async (e) => {
+      if (e.isTrusted) unlockAudio();
+      playConfirmSfx();
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      try {
+        await deferredPrompt.userChoice;
+      } catch (_) {
+        // キャンセル時は無視
+      }
+      deferredPrompt = null;
+      installBtn.hidden = true;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      installBtn.hidden = true;
+    });
+  }
+
+  /* --------------------------------------------------------------------------
      Init
      -------------------------------------------------------------------------- */
   function init() {
@@ -726,6 +767,7 @@
     renderGames();
     bindEvents();
     initStarfield();
+    initPwa();
   }
 
   if (document.readyState === 'loading') {

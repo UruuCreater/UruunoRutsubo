@@ -1,0 +1,39 @@
+{
+  "name": "うるうのるつぼ | URUU GAME COLLECTION",
+  "short_name": "うるうのるつぼ",
+  "description": "Uruuが制作したブラウザゲームのまとめサイト。ツギノマ（TuginoMA）、CLOZET MAIDENをブラウザですぐに遊べます。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d1021",
+  "theme_color": "#0d1021",
+  "lang": "ja",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

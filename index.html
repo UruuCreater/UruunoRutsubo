@@ -9,6 +9,12 @@
   <meta property="og:description" content="Uruu制作のブラウザゲームまとめサイト。ツギノマ（TuginoMA）、CLOZET MAIDENをプレイ！">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#0d1021">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="うるうのるつぼ">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230d1021'/%3E%3Crect x='7' y='1' width='2' height='2' fill='%23ff5a5f'/%3E%3Crect x='6' y='3' width='4' height='2' fill='%23ff9f43'/%3E%3Crect x='7' y='4' width='2' height='2' fill='%23ffe66d'/%3E%3Crect x='3' y='6' width='10' height='2' fill='%23a0a8c8'/%3E%3Crect x='4' y='8' width='8' height='5' fill='%234a5378'/%3E%3Crect x='5' y='9' width='6' height='2' fill='%232e3552'/%3E%3Crect x='5' y='13' width='6' height='2' fill='%237882a6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +35,9 @@
         <span class="pixel-en">GAMES: <strong id="game-count">02</strong></span>
       </div>
       <div class="status-controls">
+        <button type="button" id="install-pwa" class="sys-btn sys-btn--install" hidden title="アプリとしてホーム画面／PCにインストール">
+          <span class="pixel-en">＋ INSTALL</span>
+        </button>
         <button type="button" id="toggle-bgm" class="sys-btn" aria-pressed="true" title="8-bit BGMのON/OFF (Bキー)">
           <span class="btn-dot" aria-hidden="true"></span>
           <span class="pixel-en">BGM: <span id="bgm-state">ON</span></span>
