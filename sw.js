@@ -4,7 +4,7 @@
  * ・HTML / CSS / JS は Network First（オンライン時に最新を取得）
  * ・画像などの静的アセットは Cache First
  */
-const CACHE_NAME = 'uruu-no-rutsubo-v1';
+const CACHE_NAME = 'uruu-no-rutsubo-v2';
 
 const PRECACHE_ASSETS = [
   './',

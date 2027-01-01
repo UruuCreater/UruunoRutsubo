@@ -134,7 +134,9 @@ body.crt-on .crt-overlay {
 .status-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
 }
 
 .status-led {
@@ -157,7 +159,9 @@ body.crt-on .crt-overlay {
 .status-controls {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
+  max-width: 100%;
 }
 
 .sys-btn {
@@ -170,6 +174,7 @@ body.crt-on .crt-overlay {
   border: 2px solid var(--border-outer);
   box-shadow: 0 3px 0 #090c1a;
   font-size: 10px;
+  line-height: 1.2;
   cursor: pointer;
   transition: transform 0.08s ease, border-color 0.12s ease, background-color 0.12s ease;
 }
@@ -738,12 +743,32 @@ kbd {
 
 @media (max-width: 600px) {
   .arcade-shell {
-    padding: 14px 14px 32px;
+    padding: max(14px, env(safe-area-inset-top)) 12px 32px;
   }
 
   .status-bar {
     padding: 8px 10px;
-    font-size: 10px;
+    gap: 8px;
+    font-size: 9px;
+  }
+
+  .status-controls {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .sys-btn {
+    padding: 6px 8px;
+    gap: 5px;
+    font-size: 9px;
+    flex: 1 1 auto;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .btn-dot {
+    width: 6px;
+    height: 6px;
   }
 
   .hero {
