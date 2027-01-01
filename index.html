@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>うるうのるつぼ | URUU GAME COLLECTION</title>
+  <meta name="description" content="Uruuが制作したブラウザゲームのまとめサイト『うるうのるつぼ』。ツギノマ（TuginoMA）、CLOZET MAIDENをブラウザですぐに遊べます。">
+  <meta property="og:title" content="うるうのるつぼ | URUU GAME COLLECTION">
+  <meta property="og:description" content="Uruu制作のブラウザゲームまとめサイト。ツギノマ（TuginoMA）、CLOZET MAIDENをプレイ！">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0d1021">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230d1021'/%3E%3Crect x='7' y='1' width='2' height='2' fill='%23ff5a5f'/%3E%3Crect x='6' y='3' width='4' height='2' fill='%23ff9f43'/%3E%3Crect x='7' y='4' width='2' height='2' fill='%23ffe66d'/%3E%3Crect x='3' y='6' width='10' height='2' fill='%23a0a8c8'/%3E%3Crect x='4' y='8' width='8' height='5' fill='%234a5378'/%3E%3Crect x='5' y='9' width='6' height='2' fill='%232e3552'/%3E%3Crect x='5' y='13' width='6' height='2' fill='%237882a6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="crt-on">
+  <canvas id="starfield" class="starfield-canvas" aria-hidden="true"></canvas>
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <div class="arcade-shell">
+    <!-- トップステータスバー -->
+    <header class="status-bar" aria-label="システムステータス">
+      <div class="status-left">
+        <span class="status-led" aria-hidden="true"></span>
+        <span class="pixel-en">URUU.EXE</span>
+        <span class="status-sep">/</span>
+        <span class="pixel-en">GAMES: <strong id="game-count">02</strong></span>
+      </div>
+      <div class="status-controls">
+        <button type="button" id="toggle-bgm" class="sys-btn" aria-pressed="true" title="8-bit BGMのON/OFF (Bキー)">
+          <span class="btn-dot" aria-hidden="true"></span>
+          <span class="pixel-en">BGM: <span id="bgm-state">ON</span></span>
+        </button>
+        <button type="button" id="toggle-sfx" class="sys-btn" aria-pressed="true" title="8-bit 効果音のON/OFF (Mキー)">
+          <span class="btn-dot" aria-hidden="true"></span>
+          <span class="pixel-en">SFX: <span id="sfx-state">ON</span></span>
+        </button>
+        <button type="button" id="toggle-crt" class="sys-btn" aria-pressed="true" title="ブラウン管スキャンラインのON/OFF (Cキー)">
+          <span class="btn-dot" aria-hidden="true"></span>
+          <span class="pixel-en">CRT: <span id="crt-state">ON</span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- タイトルヒーロー -->
+    <section class="hero" aria-labelledby="site-title">
+      <div class="crucible-emblem" aria-hidden="true">
+        <svg class="crucible-svg" viewBox="0 0 24 24" shape-rendering="crispEdges" width="72" height="72">
+          <!-- 炎と光粒 -->
+          <rect class="flame-spark-1" x="7" y="2" width="2" height="2" fill="#4deeea"/>
+          <rect class="flame-spark-2" x="16" y="3" width="2" height="2" fill="#ffe66d"/>
+          <rect class="flame-top" x="11" y="2" width="2" height="2" fill="#ff4d79"/>
+          <rect class="flame-mid" x="9" y="4" width="6" height="2" fill="#ff8c42"/>
+          <rect class="flame-core" x="10" y="6" width="4" height="3" fill="#ffe66d"/>
+          <rect class="flame-inner" x="11" y="7" width="2" height="2" fill="#ffffff"/>
+          <!-- るつぼの縁 -->
+          <rect x="4" y="9" width="16" height="2" fill="#d9e2ff"/>
+          <rect x="5" y="10" width="14" height="1" fill="#8b96bd"/>
+          <!-- るつぼ本体 -->
+          <rect x="5" y="11" width="14" height="7" fill="#3a4366"/>
+          <rect x="6" y="11" width="2" height="6" fill="#5e6b9c"/>
+          <rect x="16" y="11" width="2" height="6" fill="#232942"/>
+          <!-- 溶けた金の輝きライン -->
+          <rect x="8" y="13" width="8" height="1" fill="#f7c948"/>
+          <rect x="9" y="15" width="6" height="1" fill="#ff9f43"/>
+          <!-- 脚・台座 -->
+          <rect x="7" y="18" width="10" height="2" fill="#5e6b9c"/>
+          <rect x="6" y="20" width="3" height="2" fill="#8b96bd"/>
+          <rect x="15" y="20" width="3" height="2" fill="#8b96bd"/>
+        </svg>
+      </div>
+
+      <p class="hero-kicker pixel-en">WELCOME TO URUU'S GAME ARCADE</p>
+      <h1 id="site-title" class="site-title">
+        <span class="title-main" data-text="うるうのるつぼ">うるうのるつぼ</span>
+      </h1>
+      <p class="hero-sub">
+        ブラウザですぐ遊べる、自作ゲームたちのセレクト画面。
+      </p>
+      <div class="select-prompt pixel-en" aria-hidden="true">
+        <span class="blink-arrow">▼</span> SELECT YOUR GAME <span class="blink-arrow">▼</span>
+      </div>
+    </section>
+
+    <!-- ゲーム一覧エリア -->
+    <main class="main-stage" id="games">
+      <div id="game-grid" class="game-grid" role="list" aria-label="公開ゲーム一覧">
+        <!-- js/app.js により js/games.js から自動生成 -->
+      </div>
+    </main>
+
+    <!-- キーボード操作ヒント（PC向け） -->
+    <div class="key-hints" aria-hidden="true">
+      <span class="key-hint"><kbd>←</kbd><kbd>→</kbd> 選択</span>
+      <span class="key-hint"><kbd>ENTER</kbd> プレイ</span>
+      <span class="key-hint"><kbd>B</kbd> BGM切替</span>
+      <span class="key-hint"><kbd>C</kbd> CRT切替</span>
+      <span class="key-hint"><kbd>M</kbd> 効果音切替</span>
+    </div>
+
+    <!-- フッター -->
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <span class="footer-created pixel-en">CREATED BY</span>
+        <a href="https://github.com/uruucreater" target="_blank" rel="noopener noreferrer" class="uruu-logo-link" aria-label="Uruu の GitHub プロフィールを開く">
+          <img src="./assets/uruu_logo.png" alt="Uruu" class="uruu-logo" width="120" height="52">
+        </a>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/uruucreater" target="_blank" rel="noopener noreferrer" class="footer-link pixel-en">
+          GITHUB: @uruucreater
+        </a>
+      </div>
+      <p class="footer-copy pixel-en">&copy; <span id="copy-year">2026</span> URUU NO RUTSUBO. ALL RIGHTS RESERVED.</p>
+    </footer>
+  </div>
+
+  <script src="./js/games.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
