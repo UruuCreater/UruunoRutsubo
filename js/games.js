@@ -24,7 +24,7 @@ window.URUU_GAMES = [
     slot: 'GAME 02',
     title: 'CLOZET MAIDEN',
     subtitle: 'クロゼット・メイデン',
-    version: 'β版v0.1.0',
+    version: 'β版v0.2.0',
     isBeta: true,
     url: 'https://uruucreater.github.io/CLOZETMAIDEN/',
     image: './assets/clozetmaiden.jpg',
