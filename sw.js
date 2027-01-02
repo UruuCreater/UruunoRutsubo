@@ -4,7 +4,7 @@
  * ・HTML / CSS / JS は Network First（オンライン時に最新を取得）
  * ・画像などの静的アセットは Cache First
  */
-const CACHE_NAME = 'uruu-no-rutsubo-v2';
+const CACHE_NAME = 'uruu-no-rutsubo-v3';
 
 const PRECACHE_ASSETS = [
   './',
@@ -24,7 +24,9 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_ASSETS))
+      .then((cache) =>
+        cache.addAll(PRECACHE_ASSETS.map((url) => new Request(url, { cache: 'no-cache' })))
+      )
       .then(() => self.skipWaiting())
   );
 });
@@ -57,9 +59,9 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('/');
 
   if (isDocOrCode) {
-    // Network First: オンライン時は最新を取得しキャッシュを更新、オフライン時はキャッシュ返却
+    // Network First: オンライン時はサーバーに再検証して最新を取得しキャッシュを更新、オフライン時はキャッシュ返却
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.status === 200 && res.type === 'basic') {
             const copy = res.clone();
